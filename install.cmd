@@ -16,5 +16,5 @@ if not exist "%GAME_DIR%\BepInEx\plugins" (
 echo [설치] ReXiuxianKoreanPatch 복사 중...
 if exist "%GAME_DIR%\BepInEx\plugins\ReXiuxianKoreanPatch\textures" rmdir /s /q "%GAME_DIR%\BepInEx\plugins\ReXiuxianKoreanPatch\textures"
 xcopy /E /I /Y "%~dp0ReXiuxianKoreanPatch" "%GAME_DIR%\BepInEx\plugins\ReXiuxianKoreanPatch" >nul
-echo [완료] 윤회수선전 한국어 패치 v1.0.0 설치가 완료되었습니다.
+echo [완료] 윤회수선전 한국어 패치 v1.1.0 설치가 완료되었습니다.
 pause
