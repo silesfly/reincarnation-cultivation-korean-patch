@@ -1,0 +1,8 @@
+*.zip
+*.dll
+*.pdb
+*.log
+bin/
+obj/
+refs/
+raw_game/
