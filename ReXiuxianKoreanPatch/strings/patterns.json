@@ -1,0 +1,214 @@
+[
+  {
+    "Pattern": "^事件id:\\[无\\]正在执行中\\.\\.\\.,当前场景:(-?\\d+),常驻场景:(-?\\d+),当前门派:(-?\\d+)\\n已发生的事件数量:(\\d+)\\n已发生的事件id:(.*)$",
+    "Replacement": "진행 중인 사건 ID: [없음], 현재 장면: $1, 상주 장면: $2, 현재 문파: $3\n발생한 사건 수: $4\n발생한 사건 ID: $5"
+  },
+  {
+    "Pattern": "^事件id:(-?\\d+)正在执行中\\.\\.\\.,当前场景:(-?\\d+),常驻场景:(-?\\d+),当前门派:(-?\\d+)\\n已发生的事件数量:(\\d+)\\n已发生的事件id:(.*)$",
+    "Replacement": "진행 중인 사건 ID: $1, 현재 장면: $2, 상주 장면: $3, 현재 문파: $4\n발생한 사건 수: $5\n발생한 사건 ID: $6"
+  },
+  {
+    "Pattern": "^寿元\\s*[:：]\\s*(.+)$",
+    "Replacement": "수명: $1"
+  },
+  {
+    "Pattern": "^生命\\s*[:：]\\s*(.+)$",
+    "Replacement": "생명력: $1"
+  },
+  {
+    "Pattern": "^灵力\\s*[:：]\\s*(.+)$",
+    "Replacement": "영력: $1"
+  },
+  {
+    "Pattern": "^修为\\s*[:：]\\s*(.+)$",
+    "Replacement": "수위: $1"
+  },
+  {
+    "Pattern": "^灵根\\s*[:：]\\s*(.+)$",
+    "Replacement": "영근: $1"
+  },
+  {
+    "Pattern": "^炼丹经验\\s*[:：]\\s*(.+)$",
+    "Replacement": "연단 경험: $1"
+  },
+  {
+    "Pattern": "^炼器经验\\s*[:：]\\s*(.+)$",
+    "Replacement": "제련 경험: $1"
+  },
+  {
+    "Pattern": "^容量\\s+(\\d+/\\d+)$",
+    "Replacement": "용량 $1"
+  },
+  {
+    "Pattern": "^(\\d+)帧$",
+    "Replacement": "${1} FPS"
+  },
+  {
+    "Pattern": "^(\\d+)年$",
+    "Replacement": "${1}년"
+  },
+  {
+    "Pattern": "^第(\\d+)年$",
+    "Replacement": "${1}년차"
+  },
+  {
+    "Pattern": "\\[跳过(\\d+)年\\]",
+    "Replacement": "[${1}년 건너뛰기]"
+  },
+  {
+    "Pattern": "^([炼练]体|[炼练]气|筑基|金丹|元婴|化神)期$",
+    "Replacement": "$1기"
+  },
+  {
+    "Pattern": "^(연체|연기|축기|금단|원영|화신)期$",
+    "Replacement": "$1기"
+  },
+  {
+    "Pattern": "^命中[：:]\\s*<color=([^>]+)>([^<]+)</color>$",
+    "Replacement": "명중: <color=$1>$2</color>"
+  },
+  {
+    "Pattern": "^闪避[：:]\\s*<color=([^>]+)>([^<]+)</color>$",
+    "Replacement": "회피: <color=$1>$2</color>"
+  },
+  {
+    "Pattern": "^增伤[：:]\\s*<color=([^>]+)>([^<]+)</color>$",
+    "Replacement": "피해 증가: <color=$1>$2</color>"
+  },
+  {
+    "Pattern": "^减伤[：:]\\s*<color=([^>]+)>([^<]+)</color>$",
+    "Replacement": "피해 감소: <color=$1>$2</color>"
+  },
+  {
+    "Pattern": "^当前悟性使你修炼学会法术的额外概率为<color=([^>]+)>([^<]+)</color>$",
+    "Replacement": "현재 오성으로 수련 시 법술 습득 확률이 <color=$1>$2</color> 추가 증가합니다"
+  },
+  {
+    "Pattern": "^当前悟性使你修炼额外获得1点修为的概率为<color=([^>]+)>([^<]+)</color>$",
+    "Replacement": "현재 오성으로 수련 시 수위 1점을 추가 획득할 확률이 <color=$1>$2</color>입니다"
+  },
+  {
+    "Pattern": "^当前悟性使你炼丹炼器经验增加<color=([^>]+)>([^<]+)</color>$",
+    "Replacement": "현재 오성으로 연단·제련 경험 획득량이 <color=$1>$2</color> 증가합니다"
+  },
+  {
+    "Pattern": "^当前灵根使每年开始时<color=([^>]+)>([^<]+)</color>概率提升(\\d+)点体魄$",
+    "Replacement": "현재 영근으로 매년 시작 시 <color=$1>$2</color> 확률로 체백이 ${3}점 상승합니다"
+  },
+  {
+    "Pattern": "^当前灵根使修炼时<color=([^>]+)>([^<]+)</color>概率提升(\\d+)点悟性$",
+    "Replacement": "현재 영근으로 수련 시 <color=$1>$2</color> 확률로 오성이 ${3}점 상승합니다"
+  },
+  {
+    "Pattern": "^当前灵根使战斗胜利时<color=([^>]+)>([^<]+)</color>概率提升(\\d+)点速度$",
+    "Replacement": "현재 영근으로 전투 승리 시 <color=$1>$2</color> 확률로 속도가 ${3}점 상승합니다"
+  },
+  {
+    "Pattern": "^当前灵根使炼器时<color=([^>]+)>([^<]+)</color>概率提升(\\d+)点攻击力$",
+    "Replacement": "현재 영근으로 제련 시 <color=$1>$2</color> 확률로 공격력이 ${3}점 상승합니다"
+  },
+  {
+    "Pattern": "^当前灵根使炼丹时<color=([^>]+)>([^<]+)</color>概率提升(\\d+)点生命值上限$",
+    "Replacement": "현재 영근으로 연단 시 <color=$1>$2</color> 확률로 최대 생명력이 ${3}점 상승합니다"
+  },
+  {
+    "Pattern": "^当前灵根对<color=([^>]+)><material=([^>]+)>([金木水火土])属性</material></color>法术的加成为[：:]<color=([^>]+)>([^<]+)</color>$",
+    "Replacement": "현재 영근의 <color=$1><material=$2>$3 속성</material></color> 법술 피해 증가: <color=$4>$5</color>"
+  },
+  {
+    "Pattern": "^每修习1个<color=([^>]+)><material=([^>]+)>金属性</material></color>法术，获得([^%]+%)增伤$",
+    "Replacement": "<color=$1><material=$2>금 속성</material></color> 법술 1개 습득마다 피해 증가 $3"
+  },
+  {
+    "Pattern": "^每修习1个<color=([^>]+)><material=([^>]+)>木属性</material></color>法术，获得([^%]+%)闪避$",
+    "Replacement": "<color=$1><material=$2>목 속성</material></color> 법술 1개 습득마다 회피 $3"
+  },
+  {
+    "Pattern": "^每修习1个<color=([^>]+)><material=([^>]+)>水属性</material></color>法术，获得([^%]+%)命中，并降低([^%]+%)技能的灵力消耗$",
+    "Replacement": "<color=$1><material=$2>수 속성</material></color> 법술 1개 습득마다 명중 $3, 법술 영력 소모 $4 감소"
+  },
+  {
+    "Pattern": "^每修习1个<color=([^>]+)><material=([^>]+)>土属性</material></color>法术，获得([^%]+%)减伤$",
+    "Replacement": "<color=$1><material=$2>토 속성</material></color> 법술 1개 습득마다 피해 감소 $3"
+  },
+  {
+    "Pattern": "^每修习1个<color=([^>]+)><material=([^>]+)>火属性</material></color>法术，获得([^%]+%)暴击$",
+    "Replacement": "<color=$1><material=$2>화 속성</material></color> 법술 1개 습득마다 치명타 $3"
+  },
+  {
+    "Pattern": "^获得了(.+?)x([+-]?\\d+%?)$",
+    "Replacement": "$1 x$2 획득"
+  },
+  {
+    "Pattern": "^失去了(.+?)x([+-]?\\d+%?)$",
+    "Replacement": "$1 x$2 소실"
+  },
+  {
+    "Pattern": "^学会了(.+)$",
+    "Replacement": "$1 습득"
+  },
+  {
+    "Pattern": "^需要(\\d+)(.+)$",
+    "Replacement": "$2 $1 필요"
+  },
+  {
+    "Pattern": "^这是你的第<color=red>(\\d+)</color>次轮回\\.\\.\\.$",
+    "Replacement": "이번이 당신의 <color=red>$1</color>번째 윤회입니다..."
+  },
+  {
+    "Pattern": "本次轮回，你总共进行了<color=orange>(\\d+)</color>次修炼、<color=orange>(\\d+)</color>次炼丹、<color=orange>(\\d+)</color>次炼器，以及<color=orange>(\\d+)</color>次历练。",
+    "Replacement": "이번 윤회에서 총 <color=orange>$1</color>회 수련, <color=orange>$2</color>회 연단, <color=orange>$3</color>회 제련, <color=orange>$4</color>회 유력을 진행했습니다."
+  },
+  {
+    "Pattern": "本次轮回，你于",
+    "Replacement": "이번 윤회에서 당신은 "
+  },
+  {
+    "Pattern": "第<color=orange>(\\d+)</color>年达成<color=orange>([^<]+)</color>境界",
+    "Replacement": "<color=orange>$1</color>년 차에 <color=orange>$2</color> 경지에 도달"
+  },
+  {
+    "Pattern": "第<color=orange>(\\d+)</color>年达成<color=orange>([^<]+)</color>",
+    "Replacement": "<color=orange>$1</color>년 차에 <color=orange>$2</color> 달성"
+  },
+  {
+    "Pattern": "【(.+?)】释放【<color=#74ec3c>(.+?)</color>】技能。",
+    "Replacement": "【$1】이(가) 【<color=#74ec3c>$2</color>】 법술을 시전했습니다."
+  },
+  {
+    "Pattern": "【(.+?)】触发【<color=#74ec3c>(.+?)</color>】法宝。",
+    "Replacement": "【$1】이(가) 【<color=#74ec3c>$2</color>】 법보를 발동했습니다."
+  },
+  {
+    "Pattern": "【(.+?)】恢复【<color=#74ec3c>(.+?)</color>】点生命值。",
+    "Replacement": "【$1】이(가) 생명력 【<color=#74ec3c>$2</color>】을 회복했습니다."
+  },
+  {
+    "Pattern": "【(.+?)】造成<color=#ff7317>暴击</color>，【(.+?)】\\s*受到【<color=#ff7317>(.+?)</color>】点伤害。",
+    "Replacement": "【$1】 <color=#ff7317>치명타</color>! 【$2】에게 【<color=#ff7317>$3</color>】 피해를 입혔습니다."
+  },
+  {
+    "Pattern": "【(.+?)】受到【<color=#d93c3c>(.+?)</color>】点伤害。",
+    "Replacement": "【$1】이(가) 【<color=#d93c3c>$2</color>】 피해를 입었습니다."
+  },
+  {
+    "Pattern": "【(.+?)】\\s*受到【<color=#ff7317>(.+?)</color>】点伤害。",
+    "Replacement": "【$1】이(가) 【<color=#ff7317>$2</color>】 치명 피해를 입었습니다."
+  },
+  {
+    "Pattern": "【(.+?)】闪避成功。",
+    "Replacement": "【$1】이(가) 회피했습니다."
+  },
+  {
+    "Pattern": "加载信息失败:\\s*(.+)$",
+    "Replacement": "정보 불러오기 실패: $1"
+  },
+  {
+    "Pattern": "([金木水火土])属性伤害",
+    "Replacement": "$1 속성 피해"
+  },
+  {
+    "Pattern": "([金木水火土])属性\\+(\\d+)",
+    "Replacement": "$1 속성 +$2"
+  }
+]

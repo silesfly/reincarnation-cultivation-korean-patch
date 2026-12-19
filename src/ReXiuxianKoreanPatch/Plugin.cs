@@ -35,7 +35,7 @@ namespace ReXiuxianKoreanPatch
     {
         public const string PluginGuid = "com.hyupwiki.rexiuxian.koreanpatch";
         public const string PluginName = "Re-xiuxian Legend Korean Patch";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.1.2";
 
         internal static ManualLogSource Log;
         internal static string PluginDir;

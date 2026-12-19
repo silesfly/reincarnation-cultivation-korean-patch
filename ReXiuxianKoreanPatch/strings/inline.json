@@ -1,0 +1,458 @@
+[
+  {
+    "Find": "张不凡",
+    "Replace": "장불범"
+  },
+  {
+    "Find": "】造成【<color=#ff7317>暴击</color>】，增伤【<color=#74ec3c>",
+    "Replace": "】 <color=#ff7317>치명타</color>! 피해 증가 【<color=#74ec3c>"
+  },
+  {
+    "Find": "】造成<color=#ff7317>暴击</color>，【",
+    "Replace": "】 <color=#ff7317>치명타</color>! 【"
+  },
+  {
+    "Find": "】增伤【<color=#74ec3c>",
+    "Replace": "】 피해 증가 【<color=#74ec3c>"
+  },
+  {
+    "Find": "】造成【<color=#d93c3c>",
+    "Replace": "】에게 【<color=#d93c3c>"
+  },
+  {
+    "Find": "】受到【<color=#d93c3c>",
+    "Replace": "】 피해 【<color=#d93c3c>"
+  },
+  {
+    "Find": "】  受到【<color=#ff7317>",
+    "Replace": "】 치명 피해 【<color=#ff7317>"
+  },
+  {
+    "Find": "】提升至【<color=#ff7317>",
+    "Replace": "】→【<color=#ff7317>"
+  },
+  {
+    "Find": "%</color>】，爆伤【<color=#74ec3c>",
+    "Replace": "%</color>】, 치명피해 【<color=#74ec3c>"
+  },
+  {
+    "Find": "%</color>】，减伤【<color=#74ec3c>",
+    "Replace": "%</color>】, 피해 감소 【<color=#74ec3c>"
+  },
+  {
+    "Find": "%</color>】，对【<color=#74ec3c>",
+    "Replace": "%</color>】, 대상 【<color=#74ec3c>"
+  },
+  {
+    "Find": "</color>%】，伤害由【<color=#d93c3c>",
+    "Replace": "</color>%】, 피해 【<color=#d93c3c>"
+  },
+  {
+    "Find": "</color>】点生命值。",
+    "Replace": "</color>】 생명력 회복."
+  },
+  {
+    "Find": "</color>】点伤害。",
+    "Replace": "</color>】 피해."
+  },
+  {
+    "Find": "</color>】伤害。",
+    "Replace": "</color>】 피해."
+  },
+  {
+    "Find": "</color>】技能。",
+    "Replace": "</color>】 법술 시전."
+  },
+  {
+    "Find": "</color>】法宝。",
+    "Replace": "</color>】 법보 발동."
+  },
+  {
+    "Find": "</color>】闪避成功。",
+    "Replace": "</color>】 회피 성공."
+  },
+  {
+    "Find": "】恢复【<color=#74ec3c>",
+    "Replace": "】 회복 【<color=#74ec3c>"
+  },
+  {
+    "Find": "】触发【<color=#74ec3c>",
+    "Replace": "】 발동 【<color=#74ec3c>"
+  },
+  {
+    "Find": "】释放【<color=#74ec3c>",
+    "Replace": "】 시전 【<color=#74ec3c>"
+  },
+  {
+    "Find": "】闪避成功。",
+    "Replace": "】 회피 성공."
+  },
+  {
+    "Find": "治疗量超出最大生命值，",
+    "Replace": "회복량이 최대 생명력을 초과하여 "
+  },
+  {
+    "Find": "暴击判定成功，攻击方增伤【",
+    "Replace": "치명타 성공, 공격 피해 증가 【"
+  },
+  {
+    "Find": "暴击判定失败，攻击方增伤【",
+    "Replace": "치명타 실패, 공격 피해 증가 【"
+  },
+  {
+    "Find": "攻击方基础命中率【",
+    "Replace": "공격측 기본 명중률 【"
+  },
+  {
+    "Find": "防守方基础闪避率【",
+    "Replace": "방어측 기본 회피율 【"
+  },
+  {
+    "Find": "】，防守方减伤【",
+    "Replace": "】, 방어 피해 감소 【"
+  },
+  {
+    "Find": "%】，防守方减伤【",
+    "Replace": "%】, 방어 피해 감소 【"
+  },
+  {
+    "Find": "%】，爆伤【",
+    "Replace": "%】, 치명피해 【"
+  },
+  {
+    "Find": "%】，伤害由【",
+    "Replace": "%】, 피해 【"
+  },
+  {
+    "Find": "】，攻击方速度【",
+    "Replace": "】, 공격 속도 【"
+  },
+  {
+    "Find": "】，速度【",
+    "Replace": "】, 속도 【"
+  },
+  {
+    "Find": "预计受到",
+    "Replace": "예상 피해 "
+  },
+  {
+    "Find": "金属性",
+    "Replace": "금 속성"
+  },
+  {
+    "Find": "木属性",
+    "Replace": "목 속성"
+  },
+  {
+    "Find": "水属性",
+    "Replace": "수 속성"
+  },
+  {
+    "Find": "火属性",
+    "Replace": "화 속성"
+  },
+  {
+    "Find": "土属性",
+    "Replace": "토 속성"
+  },
+  {
+    "Find": "炼丹入门",
+    "Replace": "단도 입문"
+  },
+  {
+    "Find": "炼丹小成",
+    "Replace": "단도 소성"
+  },
+  {
+    "Find": "炼丹大成",
+    "Replace": "단도 대성"
+  },
+  {
+    "Find": "炼丹宗师",
+    "Replace": "단도 종사"
+  },
+  {
+    "Find": "炼器入门",
+    "Replace": "제련 입문"
+  },
+  {
+    "Find": "炼器小成",
+    "Replace": "제련 소성"
+  },
+  {
+    "Find": "炼器大成",
+    "Replace": "제련 대성"
+  },
+  {
+    "Find": "炼器宗师",
+    "Replace": "제련 종사"
+  },
+  {
+    "Find": "炼体期",
+    "Replace": "연체기"
+  },
+  {
+    "Find": "炼气期",
+    "Replace": "연기기"
+  },
+  {
+    "Find": "练气期",
+    "Replace": "연기기"
+  },
+  {
+    "Find": "筑基期",
+    "Replace": "축기기"
+  },
+  {
+    "Find": "金丹期",
+    "Replace": "금단기"
+  },
+  {
+    "Find": "元婴期",
+    "Replace": "원영기"
+  },
+  {
+    "Find": "化神期",
+    "Replace": "화신기"
+  },
+  {
+    "Find": "炼体",
+    "Replace": "연체"
+  },
+  {
+    "Find": "炼气",
+    "Replace": "연기"
+  },
+  {
+    "Find": "练气",
+    "Replace": "연기"
+  },
+  {
+    "Find": "筑基",
+    "Replace": "축기"
+  },
+  {
+    "Find": "金丹",
+    "Replace": "금단"
+  },
+  {
+    "Find": "元婴",
+    "Replace": "원영"
+  },
+  {
+    "Find": "化神",
+    "Replace": "화신"
+  },
+  {
+    "Find": "金灵根",
+    "Replace": "금영근"
+  },
+  {
+    "Find": "木灵根",
+    "Replace": "목영근"
+  },
+  {
+    "Find": "水灵根",
+    "Replace": "수영근"
+  },
+  {
+    "Find": "火灵根",
+    "Replace": "화영근"
+  },
+  {
+    "Find": "土灵根",
+    "Replace": "토영근"
+  },
+  {
+    "Find": "炼丹经验",
+    "Replace": "연단 경험"
+  },
+  {
+    "Find": "炼器经验",
+    "Replace": "제련 경험"
+  },
+  {
+    "Find": "生命值上限",
+    "Replace": "최대 생명력"
+  },
+  {
+    "Find": "主动法宝",
+    "Replace": "능동 법보"
+  },
+  {
+    "Find": "被动法宝",
+    "Replace": "상시 법보"
+  },
+  {
+    "Find": "属性伤害",
+    "Replace": "속성 피해"
+  },
+  {
+    "Find": "攻击力",
+    "Replace": "공격력"
+  },
+  {
+    "Find": "命中率",
+    "Replace": "명중률"
+  },
+  {
+    "Find": "闪避力",
+    "Replace": "회피력"
+  },
+  {
+    "Find": "炼丹",
+    "Replace": "연단"
+  },
+  {
+    "Find": "炼器",
+    "Replace": "제련"
+  },
+  {
+    "Find": "修炼",
+    "Replace": "수련"
+  },
+  {
+    "Find": "历练",
+    "Replace": "유력"
+  },
+  {
+    "Find": "奇遇",
+    "Replace": "기연"
+  },
+  {
+    "Find": "情缘",
+    "Replace": "정연"
+  },
+  {
+    "Find": "比试",
+    "Replace": "비무"
+  },
+  {
+    "Find": "体魄",
+    "Replace": "체백"
+  },
+  {
+    "Find": "修为",
+    "Replace": "수위"
+  },
+  {
+    "Find": "悟性",
+    "Replace": "오성"
+  },
+  {
+    "Find": "寿元",
+    "Replace": "수명"
+  },
+  {
+    "Find": "寿命",
+    "Replace": "수명"
+  },
+  {
+    "Find": "灵力",
+    "Replace": "영력"
+  },
+  {
+    "Find": "灵石",
+    "Replace": "영석"
+  },
+  {
+    "Find": "灵根",
+    "Replace": "영근"
+  },
+  {
+    "Find": "气运",
+    "Replace": "기운"
+  },
+  {
+    "Find": "生命",
+    "Replace": "생명력"
+  },
+  {
+    "Find": "血量",
+    "Replace": "생명력"
+  },
+  {
+    "Find": "速度",
+    "Replace": "속도"
+  },
+  {
+    "Find": "暴击",
+    "Replace": "치명타"
+  },
+  {
+    "Find": "爆伤",
+    "Replace": "치명피해"
+  },
+  {
+    "Find": "增伤",
+    "Replace": "피해 증가"
+  },
+  {
+    "Find": "减伤",
+    "Replace": "피해 감소"
+  },
+  {
+    "Find": "闪避",
+    "Replace": "회피"
+  },
+  {
+    "Find": "命中",
+    "Replace": "명중"
+  },
+  {
+    "Find": "获得",
+    "Replace": "획득"
+  },
+  {
+    "Find": "失去",
+    "Replace": "소실"
+  },
+  {
+    "Find": "的【",
+    "Replace": "의 【"
+  },
+  {
+    "Find": "연체期",
+    "Replace": "연체기"
+  },
+  {
+    "Find": "연기期",
+    "Replace": "연기기"
+  },
+  {
+    "Find": "축기期",
+    "Replace": "축기기"
+  },
+  {
+    "Find": "금단期",
+    "Replace": "금단기"
+  },
+  {
+    "Find": "원영期",
+    "Replace": "원영기"
+  },
+  {
+    "Find": "화신期",
+    "Replace": "화신기"
+  },
+  {
+    "Find": "金 속성",
+    "Replace": "금 속성"
+  },
+  {
+    "Find": "木 속성",
+    "Replace": "목 속성"
+  },
+  {
+    "Find": "水 속성",
+    "Replace": "수 속성"
+  },
+  {
+    "Find": "火 속성",
+    "Replace": "화 속성"
+  },
+  {
+    "Find": "土 속성",
+    "Replace": "토 속성"
+  }
+]
