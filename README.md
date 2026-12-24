@@ -1,4 +1,4 @@
-# 윤회수선전 (轮回修仙录 / Re-xiuxian Legend) 한국어 패치 v1.1.2
+# 윤회수선전 (轮回修仙录 / Re-xiuxian Legend) 한국어 패치 v1.1.3
 
 Steam 정식판 **《윤회수선전 (AppID 3458620, Build 21565338)》**용 무수정 BepInEx 5 한국어 패치입니다.
 게임 원본 파일을 일절 덮어쓰지 않으며, 내장 BepInEx 5 + NextFramework 및 스팀 창작마당 모드와 호환됩니다.
@@ -11,13 +11,25 @@ Steam 정식판 **《윤회수선전 (AppID 3458620, Build 21565338)》**용 무
 - **한국어 폰트 (SIL OFL 1.1)**: `NotoSansKR-Medium.ttf` + `SongMyung-Regular.ttf` (TextMeshPro 동적 SDF 폴백) 및 Windows 동적 OS 폰트(레거시 UGUI 대화창)
 
 ## 설치 방법
-1. `ReXiuxianKoreanPatch_v1.1.2.zip` 압축을 풉니다.
+1. `ReXiuxianKoreanPatch_v1.1.3.zip` 압축을 풉니다.
 2. `install.cmd`를 실행하거나, `ReXiuxianKoreanPatch` 폴더 전체를 아래 경로에 복사합니다.
    `Steam\steamapps\common\轮回修仙录\BepInEx\plugins\ReXiuxianKoreanPatch`
 3. Steam에서 게임을 실행합니다.
 
+`install.cmd`, `install-stage.ps1`, `ReXiuxianKoreanPatch` 폴더는 같은 위치에 두어야 합니다. 다른 드라이브에 설치한 경우 창에서 경로를 입력하거나, `REXIUXIAN_GAME_DIR` 환경 변수에 게임 폴더를 지정할 수 있습니다.
+
 ## 제거 방법
-- `uninstall.cmd`를 실행하거나 `BepInEx\plugins\ReXiuxianKoreanPatch` 폴더만 삭제하면 즉시 원복됩니다. (세이브 파일 무손상)
+- `uninstall.cmd`를 실행하거나 `BepInEx\plugins\ReXiuxianKoreanPatch` 폴더만 삭제하면 원복됩니다. (세이브 파일 무손상)
+- 제거는 한국어 패치 폴더와 이 패치가 만든 백업 폴더(`BepInEx\ReXiuxian-backup`), 설정 파일(`BepInEx\config\com.hyupwiki.rexiuxian.koreanpatch.cfg`)을 지우고 **아무것도 되돌리지 않습니다.** 옛 판(v1.1.1 등) 위에 설치했더라도 제거하면 옛 판이 다시 깔리지 않고, 같은 판을 두 번 설치한 뒤 제거해도 패치 파일이 남지 않습니다.
+- `BepInEx\ReXiuxian-backup`은 설치 도중 실패했을 때 설치 전 폴더를 되돌리는 용도입니다. 설치가 끝나면 바로 지우려 하고, 지우지 못하면(게임·백신이 폴더를 잡고 있으면) **경고만 남기고 설치를 마칩니다.** 설치 도중 꺼졌다면 다음 설치가 그 백업을 먼저 되돌린 뒤 새로 설치합니다.
+- 이 패치가 만든 것으로 확인되지 않는 폴더·파일은 지우지 않습니다. 옛 판이 남긴 `BepInEx\ReXiuxian-install-*` 임시 폴더는 이름과 내용(안에 든 `ReXiuxianKoreanPatch.dll`의 어셈블리 이름)이 이 패치의 것일 때만 정리합니다.
+- 게임에 원래 있던 BepInEx 런타임 파일과 다른 모드는 설치·제거 어느 쪽에서도 건드리지 않습니다.
+
+## 게임이 업데이트된 뒤
+- 게임 데이터 테이블(JSON 18종)은 **한패가 실제로 번역한 속성(필드) 중 원본 문장이 제작 때와 같은 값만** 한국어로 바뀝니다. 한패가 번역하지 않은 필드는 값이 기존 문장과 같아도 게임 원문 그대로 나옵니다(식별자·키가 번역되지 않습니다). 게임이 새로 넣은 항목·필드도 전부 남습니다. 게임은 정상 실행됩니다.
+- UI 이미지 38종은 게임 원본 이미지의 **크기가 제작 때와 같을 때만** 바뀝니다.
+- JSON 18종의 원본 해시가 제작 때와 같으면 지금처럼 한국어 테이블을 그대로 씁니다(빠른 경로). 병합이 실패한 테이블은 게임 원본을 그대로 씁니다.
+- 원문 대조 자료는 `ReXiuxianKoreanPatch\merge\index.json`(표별 번역된 속성 이름 + 원문 64비트 해시 → 한국어 문장)만 들어 있고, 게임 원본 JSON은 배포물에 넣지 않습니다.
 
 ## 저작권 및 라이선스
 - 본 배포물에는 원작 게임의 바이너리·에셋 파일이 포함되지 않습니다.

@@ -1,31 +1,28 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableExtensions DisableDelayedExpansion
-set "GAME_DIR="
+set "GAME_DIR=%REXIUXIAN_GAME_DIR%"
+if defined GAME_DIR goto :have_dir
 set "DEFAULT_DIR=C:\Program Files (x86)\Steam\steamapps\common\轮回修仙录"
 if exist "%DEFAULT_DIR%\BepInEx\plugins\ReXiuxianKoreanPatch" (
     set "GAME_DIR=%DEFAULT_DIR%"
 ) else (
     set /p "GAME_DIR=게임 설치 폴더 경로를 입력하세요: "
 )
+:have_dir
 if not defined GAME_DIR goto :fail
 set "GAME_DIR=%GAME_DIR:"=%"
 if not defined GAME_DIR goto :fail
 if not exist "%GAME_DIR%\." goto :fail
 if not exist "%GAME_DIR%\BepInEx\plugins\." goto :fail
-if exist "%GAME_DIR%\BepInEx\plugins\ReXiuxianKoreanPatch" (
-    rmdir /s /q "%GAME_DIR%\BepInEx\plugins\ReXiuxianKoreanPatch"
-    if errorlevel 1 goto :fail
-    if exist "%GAME_DIR%\BepInEx\plugins\ReXiuxianKoreanPatch" goto :fail
-    echo [완료] 한국어 패치 폴더를 제거했습니다.
-) else (
-    echo [안내] 설치된 한국어 패치를 찾지 못했습니다.
-)
-if exist "%GAME_DIR%\BepInEx\config\com.hyupwiki.rexiuxian.koreanpatch.cfg" (
-    del /q "%GAME_DIR%\BepInEx\config\com.hyupwiki.rexiuxian.koreanpatch.cfg"
-    if errorlevel 1 goto :fail
-    if exist "%GAME_DIR%\BepInEx\config\com.hyupwiki.rexiuxian.koreanpatch.cfg" goto :fail
-)
+set "TARGET=%GAME_DIR%\BepInEx\plugins\ReXiuxianKoreanPatch"
+set "HELPER=%~dp0uninstall-stage.ps1"
+set "BACKUP_DIR=%GAME_DIR%\BepInEx\ReXiuxian-backup"
+set "CFG=%GAME_DIR%\BepInEx\config\com.hyupwiki.rexiuxian.koreanpatch.cfg"
+if not exist "%HELPER%" goto :fail
+
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%HELPER%"
+if errorlevel 1 goto :fail
 pause
 exit /b 0
 

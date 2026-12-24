@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using BepInEx;
@@ -35,11 +36,13 @@ namespace ReXiuxianKoreanPatch
     {
         public const string PluginGuid = "com.hyupwiki.rexiuxian.koreanpatch";
         public const string PluginName = "Re-xiuxian Legend Korean Patch";
-        public const string PluginVersion = "1.1.2";
+        public const string PluginVersion = "1.1.3";
+        internal const int ChoiceLabelMinFontSize = 13;
 
         internal static ManualLogSource Log;
         internal static string PluginDir;
         internal static bool DumpUntranslated;
+        internal static bool ForceJsonMerge;
 
         internal static readonly Dictionary<string, string> JsonOverrides =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -62,6 +65,16 @@ namespace ReXiuxianKoreanPatch
         private static readonly object LogLock = new object();
         private static string _untranslatedLogPath;
         private static bool _fontsInitialized;
+        private static KoreanPatchPlugin _instance;
+
+        private sealed class ChoiceLabelState
+        {
+            public int OriginalFontSize;
+        }
+
+        private static readonly ConditionalWeakTable<Text, ChoiceLabelState> ChoiceLabelStates =
+            new ConditionalWeakTable<Text, ChoiceLabelState>();
+        private static readonly HashSet<Text> PendingChoiceLabelFits = new HashSet<Text>();
 
         [ThreadStatic]
         internal static bool InTranslate;
@@ -73,6 +86,7 @@ namespace ReXiuxianKoreanPatch
 
         private void Awake()
         {
+            _instance = this;
             Log = Logger;
             PluginDir = Path.GetDirectoryName(Info.Location) ?? ".";
             _untranslatedLogPath = Path.Combine(PluginDir, "untranslated.log");
@@ -81,7 +95,14 @@ namespace ReXiuxianKoreanPatch
                 "Log untranslated Chinese UI strings to untranslated.log for QA verification.");
             DumpUntranslated = cfgDump.Value;
 
+            var cfgForceMerge = Config.Bind("Debug", "ForceJsonMerge", false,
+                "Merge the game JSON field by field even when it matches the translation source (QA verification).");
+            ForceJsonMerge = cfgForceMerge.Value;
+
             LoadJsonOverrides();
+            JsonMerge.Load(Path.Combine(PluginDir, "merge", "index.json"));
+            if (JsonMerge.LoadError != null)
+                Log.LogWarning($"JSON merge disabled, game JSON kept: {JsonMerge.LoadError}");
             LoadStringTables();
             LoadTextureOverrides();
             TryInitFonts();
@@ -89,25 +110,17 @@ namespace ReXiuxianKoreanPatch
             SceneManager.sceneLoaded += OnSceneLoaded;
 
             _harmony = new Harmony(PluginGuid);
-            foreach (var t in Assembly.GetExecutingAssembly().GetTypes())
-            {
-                if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
-                try
-                {
-                    _harmony.CreateClassProcessor(t).Patch();
-                }
-                catch (Exception ex)
-                {
-                    Log.LogWarning($"Harmony patch skipped for {t.Name}: {ex.Message}");
-                }
-            }
+            PatchRegistration.RegisterAll(
+                Assembly.GetExecutingAssembly().GetTypes(),
+                t => _harmony.CreateClassProcessor(t).Patch(),
+                (t, ex) => Log.LogWarning($"Harmony patch skipped for {t.Name}: {ex.Message}"));
 
             StartCoroutine(DelayedInitialSweep());
 
             Log.LogInfo(
-                $"Korean Patch v{PluginVersion} ready | JSON={JsonOverrides.Count}, Exact={ExactMap.Count}, " +
-                $"Patterns={PatternRules.Count}, Inline={InlineRules.Count}, Textures={TextureOverrides.Count}, " +
-                $"Fonts={(KoreanSansTmp != null ? "OK" : "DEFERRED")}");
+                $"Korean Patch v{PluginVersion} ready | JSON={JsonOverrides.Count}, Merge={JsonMerge.Count}, " +
+                $"Exact={ExactMap.Count}, Patterns={PatternRules.Count}, Inline={InlineRules.Count}, " +
+                $"Textures={TextureOverrides.Count}, Fonts={(KoreanSansTmp != null ? "OK" : "DEFERRED")}");
         }
 
         private System.Collections.IEnumerator DelayedInitialSweep()
@@ -486,6 +499,95 @@ namespace ReXiuxianKoreanPatch
             }
         }
 
+        private static bool IsChoiceButtonLabel(Text text)
+        {
+            if (text == null) return false;
+            if (!string.Equals(text.gameObject.name, "txt_ChoiceDec", StringComparison.Ordinal)) return false;
+            Transform parent = text.transform.parent;
+            return parent != null && string.Equals(parent.name, "btn_Choice", StringComparison.Ordinal);
+        }
+
+        private static float MeasureChoiceLabelWidth(Text text, string value, int size)
+        {
+            if (text == null || text.font == null || string.IsNullOrEmpty(value)) return 0f;
+            TextGenerationSettings settings = text.GetGenerationSettings(Vector2.zero);
+            settings.fontSize = size;
+            settings.resizeTextForBestFit = false;
+            settings.resizeTextMinSize = size;
+            settings.resizeTextMaxSize = size;
+            settings.horizontalOverflow = HorizontalWrapMode.Overflow;
+            settings.verticalOverflow = VerticalWrapMode.Overflow;
+            settings.generationExtents = Vector2.zero;
+            float width = text.cachedTextGeneratorForLayout.GetPreferredWidth(value, settings);
+            float ppu = text.pixelsPerUnit;
+            if (ppu <= 0f || float.IsNaN(ppu) || float.IsInfinity(ppu)) ppu = 1f;
+            return width / ppu;
+        }
+
+        private static void ScheduleChoiceLabelFit(Text text)
+        {
+            if (text == null || _instance == null || !_instance.isActiveAndEnabled) return;
+            if (!PendingChoiceLabelFits.Add(text)) return;
+            _instance.StartCoroutine(DeferredChoiceLabelFit(text));
+        }
+
+        private static System.Collections.IEnumerator DeferredChoiceLabelFit(Text text)
+        {
+            yield return new WaitForEndOfFrame();
+            PendingChoiceLabelFits.Remove(text);
+            if (text == null) yield break;
+            FitChoiceButtonLabel(text, false);
+        }
+
+        // The event choice label is a legacy UGUI Text (GameEventChoice/btn_Choice/
+        // txt_ChoiceDec). Its prefab enables Best Fit, but with Overflow Best Fit does
+        // not shrink to the button width. Remember the prefab's own size, turn Best Fit
+        // off, keep one line, and pick the largest font size whose measured width fits
+        // the fixed text rectangle (down to ChoiceLabelMinFontSize).
+        internal static void FitChoiceButtonLabel(Text text)
+        {
+            FitChoiceButtonLabel(text, true);
+        }
+
+        private static void FitChoiceButtonLabel(Text text, bool allowDeferredRetry)
+        {
+            if (!IsChoiceButtonLabel(text)) return;
+            if (CanvasUpdateRegistry.IsRebuildingGraphics() || CanvasUpdateRegistry.IsRebuildingLayout())
+            {
+                if (allowDeferredRetry) ScheduleChoiceLabelFit(text);
+                return;
+            }
+
+            if (!ChoiceLabelStates.TryGetValue(text, out ChoiceLabelState state))
+            {
+                int originalSize = text.resizeTextForBestFit ? text.resizeTextMaxSize : text.fontSize;
+                if (originalSize <= 0)
+                    originalSize = text.fontSize > 0 ? text.fontSize : ChoiceLabelMinFontSize;
+                state = new ChoiceLabelState { OriginalFontSize = originalSize };
+                ChoiceLabelStates.Add(text, state);
+            }
+
+            if (text.resizeTextForBestFit)
+                text.resizeTextForBestFit = false;
+            if (text.horizontalOverflow != HorizontalWrapMode.Overflow)
+                text.horizontalOverflow = HorizontalWrapMode.Overflow;
+
+            RectTransform rect = text.rectTransform;
+            float availableWidth = rect != null ? rect.rect.width : 0f;
+            if (availableWidth <= 0f || float.IsNaN(availableWidth) || float.IsInfinity(availableWidth))
+            {
+                if (allowDeferredRetry) ScheduleChoiceLabelFit(text);
+                return;
+            }
+
+            string value = text.text ?? string.Empty;
+            int fittedSize = ChoiceLabelFit.ComputeFontSize(
+                state.OriginalFontSize, ChoiceLabelMinFontSize, availableWidth,
+                candidate => MeasureChoiceLabelWidth(text, value, candidate));
+            if (text.fontSize != fittedSize)
+                text.fontSize = fittedSize;
+        }
+
         private static void RecordUntranslated(string original, string after)
         {
             lock (LogLock)
@@ -501,35 +603,49 @@ namespace ReXiuxianKoreanPatch
             }
         }
 
-        private static bool TryFindOverrideTexture(string name, out Texture2D tex)
+        // A Korean image only applies while the game image still has the size it
+        // was painted for; a resized original would be squashed or cropped.
+        private static bool TryFindOverrideTexture(string name, int width, int height, out Texture2D tex)
         {
             tex = null;
             if (string.IsNullOrEmpty(name)) return false;
             if (name.EndsWith("_KO", StringComparison.Ordinal)) return false;
-            if (TextureOverrides.TryGetValue(name, out tex)) return true;
+            if (TryTakeSized(name, width, height, out tex)) return true;
 
             int paren = name.IndexOf(" (", StringComparison.Ordinal);
-            if (paren > 0 && TextureOverrides.TryGetValue(name.Substring(0, paren), out tex))
+            if (paren > 0 && TryTakeSized(name.Substring(0, paren), width, height, out tex))
                 return true;
 
+            return false;
+        }
+
+        private static bool TryTakeSized(string key, int width, int height, out Texture2D tex)
+        {
+            if (TextureOverrides.TryGetValue(key, out tex) && tex != null &&
+                tex.width == width && tex.height == height)
+                return true;
+            tex = null;
             return false;
         }
 
         internal static Texture2D TryGetReplacementTexture(Texture original)
         {
             if (original == null) return null;
-            return TryFindOverrideTexture(original.name, out var tex) ? tex : null;
+            return TryFindOverrideTexture(original.name, original.width, original.height, out var tex) ? tex : null;
         }
 
         internal static Sprite TryGetReplacementSprite(Sprite original)
         {
             if (original == null) return null;
-            if (!TryFindOverrideTexture(original.name, out var tex))
+            var source = original.texture;
+            if (source == null) return null;
+            int width = source.width;
+            int height = source.height;
+            if (!TryFindOverrideTexture(original.name, width, height, out var tex))
             {
-                if (original.texture == null ||
-                    original.rect.width < original.texture.width - 2f ||
-                    original.rect.height < original.texture.height - 2f ||
-                    !TryFindOverrideTexture(original.texture.name, out tex))
+                if (original.rect.width < width - 2f ||
+                    original.rect.height < height - 2f ||
+                    !TryFindOverrideTexture(source.name, width, height, out tex))
                 {
                     return null;
                 }
@@ -618,10 +734,12 @@ namespace ReXiuxianKoreanPatch
     {
         private static void Postfix(TextAsset __instance, ref string __result)
         {
-            if (__instance == null) return;
+            if (__instance == null || string.IsNullOrEmpty(__result)) return;
             string name = __instance.name;
-            if (!string.IsNullOrEmpty(name) && KoreanPatchPlugin.JsonOverrides.TryGetValue(name, out string koJson))
-                __result = koJson;
+            if (string.IsNullOrEmpty(name)) return;
+            if (!KoreanPatchPlugin.JsonOverrides.TryGetValue(name, out string koJson)) return;
+            __result = JsonMerge.Apply(name, __result, koJson, KoreanPatchPlugin.ForceJsonMerge,
+                msg => KoreanPatchPlugin.Log.LogWarning(msg));
         }
     }
 
@@ -769,6 +887,12 @@ namespace ReXiuxianKoreanPatch
                 KoreanPatchPlugin.InTranslate = false;
             }
         }
+
+        private static void Postfix(Text __instance)
+        {
+            if (__instance == null || KoreanPatchPlugin.InTranslate) return;
+            KoreanPatchPlugin.FitChoiceButtonLabel(__instance);
+        }
     }
 
     [HarmonyPatch(typeof(Text), "OnEnable")]
@@ -788,6 +912,7 @@ namespace ReXiuxianKoreanPatch
                     string tr = KoreanPatchPlugin.TranslateText(cur);
                     if (tr != cur) __instance.text = tr;
                 }
+                KoreanPatchPlugin.FitChoiceButtonLabel(__instance);
             }
             finally
             {
